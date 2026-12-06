@@ -8,15 +8,21 @@ O CSV em `data/iris.csv` contém 150 observações e quatro medidas em centímet
 
 ## Executar localmente
 
-Requer Python 3.10 ou superior.
+Requer Python 3.10 ou superior. No Windows, abra o PowerShell nesta pasta e rode:
 
-```bash
+```powershell
+.\run.ps1
+```
+
+O script usa a pasta onde ele está, então funciona mesmo que você mude o nome ou o local da pasta do projeto. Na primeira execução ele cria `.venv`, instala as dependências e treina o modelo. Para também fazer uma predição de exemplo, rode `.\run.ps1 -Predict`.
+
+Se preferir configurar manualmente:
+
+```powershell
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -e .
-python -m iris_ml.train
-python -m iris_ml.predict 5.1 3.5 1.4 0.2
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src\iris_ml\train.py
+.\.venv\Scripts\python.exe src\iris_ml\predict.py 5.1 3.5 1.4 0.2
 ```
 
 O treinamento grava `models/iris_model.joblib` e `reports/metrics.json`. O relatório inclui acurácia, matriz de confusão, métricas por classe, versão do scikit-learn, semente e SHA-256 do dataset.
@@ -31,7 +37,7 @@ O treinamento grava `models/iris_model.joblib` e `reports/metrics.json`. O relat
 ## Reproduzir o resultado
 
 ```bash
-python -m iris_ml.train
+python src/iris_ml/train.py
 ```
 
 A divisão de treino/teste e as previsões são determinísticas para a mesma versão das dependências. O horário no relatório muda a cada execução.
