@@ -11,10 +11,10 @@ O CSV em `data/iris.csv` contém 150 observações e quatro medidas em centímet
 Requer Python 3.10 ou superior. No Windows, abra o PowerShell nesta pasta e rode:
 
 ```powershell
-.\run.ps1
+.\run.bat
 ```
 
-O script usa a pasta onde ele está, então funciona mesmo que você mude o nome ou o local da pasta do projeto. Na primeira execução ele cria `.venv`, instala as dependências e treina o modelo. Para também fazer uma predição de exemplo, rode `.\run.ps1 -Predict`.
+O lançador usa a pasta onde está, cria `.venv` se necessário, instala as dependências e treina o modelo. Para incluir uma predição de exemplo, rode `.\run.bat predict`. Ele não requer alterar a política de execução do PowerShell.
 
 Se preferir configurar manualmente:
 
